@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025-26 Bowl Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 16px;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #a0a0b0;
+        }
+
+        .search-container {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 12px 0;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-box:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #f6d365;
+        }
+
+        .date-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f6d365;
+            margin: 24px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(246, 211, 101, 0.3);
+        }
+
+        .no-games {
+            text-align: center;
+            padding: 20px;
+            color: #a0a0b0;
+            font-style: italic;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .game-card:active {
+            transform: scale(0.98);
+        }
+
+        .game-card.playoff {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 140, 0, 0.15) 100%);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card.playoff::before {
+            content: "⭐";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .bowl-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f6d365;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-card.playoff .bowl-name {
+            color: #ffd700;
+            font-size: 14px;
+        }
+
+        .matchup {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .team {
+            display: inline;
+        }
+
+        .ranking {
+            display: inline-block;
+            background: #f6d365;
+            color: #1a1a2e;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+
+        .game-card.playoff .ranking {
+            background: #ffd700;
+        }
+
+        .vs {
+            color: #a0a0b0;
+            font-weight: 400;
+            margin: 0 6px;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            color: #c0c0d0;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .info-icon {
+            font-size: 16px;
+        }
+
+        .network {
+            background: rgba(246, 211, 101, 0.2);
+            color: #f6d365;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .location {
+            font-size: 12px;
+            color: #909090;
+            margin-top: 6px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a0a0b0;
+        }
+
+        .no-results-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏈 College Bowl Games</h1>
+        <p>2025-26 Season</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="Search teams or bowl games...">
+    </div>
+
+    <div id="gamesContainer"></div>
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-icon">🔍</div>
+        <div>No games found</div>
+    </div>
+
+    <script>
+        const bowlGames = [
+            {
+                date: "2025-12-16",
+                dateDisplay: "Tuesday, Dec 16",
+                bowl: "Salute to Veterans Bowl",
+                team1: "Troy",
+                team2: "Jacksonville State",
+                rank1: null,
+                rank2: null,
+                time: "8:00 PM",
+                network: "ESPN",
+                location: "Montgomery, AL",
+                playoff: false
+            },
+            {
+                date: "2025-12-17",
+                dateDisplay: "Wednesday, Dec 17",
+                bowl: "Cure Bowl",
+                team1: "Old Dominion",
+                team2: "South Florida",
+                rank1: null,
+                rank2: null,
+                time: "4:00 PM",
+                network: "ESPN",
+                location: "Orlando, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-17",
+                dateDisplay: "Wednesday, Dec 17",
+                bowl: "68 Ventures Bowl",
+                team1: "Louisiana",
+                team2: "Delaware",
+                rank1: null,
+                rank2: null,
+                time: "7:30 PM",
+                network: "ESPN",
+                location: "Mobile, AL",
+                playoff: false
+            },
+            {
+                date: "2025-12-18",
+                dateDisplay: "Thursday, Dec 18",
+                bowl: "Xbox Bowl",
+                team1: "Missouri State",
+                team2: "Arkansas State",
+                rank1: null,
+                rank2: null,
+                time: "8:00 PM",
+                network: "ESPN2",
+                location: "Frisco, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-19",
+                dateDisplay: "Friday, Dec 19",
+                bowl: "Myrtle Beach Bowl",
+                team1: "Kennesaw State",
+                team2: "Western Michigan",
+                rank1: null,
+                rank2: null,
+                time: "10:00 AM",
+                network: "ESPN",
+                location: "Conway, SC",
+                playoff: false
+            },
+            {
+                date: "2025-12-19",
+                dateDisplay: "Friday, Dec 19",
+                bowl: "Gasparilla Bowl",
+                team1: "Memphis",
+                team2: "NC State",
+                rank1: null,
+                rank2: null,
+                time: "1:30 PM",
+                network: "ESPN",
+                location: "Tampa, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-19",
+                dateDisplay: "Friday, Dec 19",
+                bowl: "CFP First Round",
+                team1: "Alabama",
+                team2: "Oklahoma",
+                rank1: 9,
+                rank2: 8,
+                time: "7:00 PM",
+                network: "ESPN/ABC",
+                location: "Norman, OK",
+                playoff: true
+            },
+            {
+                date: "2025-12-20",
+                dateDisplay: "Saturday, Dec 20",
+                bowl: "CFP First Round",
+                team1: "Miami (FL)",
+                team2: "Texas A&M",
+                rank1: 10,
+                rank2: 7,
+                time: "11:00 AM",
+                network: "ESPN/ABC",
+                location: "College Station, TX",
+                playoff: true
+            },
+            {
+                date: "2025-12-20",
+                dateDisplay: "Saturday, Dec 20",
+                bowl: "CFP First Round",
+                team1: "Tulane",
+                team2: "Ole Miss",
+                rank1: 11,
+                rank2: 6,
+                time: "2:30 PM",
+                network: "TNT/Max",
+                location: "Oxford, MS",
+                playoff: true
+            },
+            {
+                date: "2025-12-20",
+                dateDisplay: "Saturday, Dec 20",
+                bowl: "CFP First Round",
+                team1: "James Madison",
+                team2: "Oregon",
+                rank1: 12,
+                rank2: 5,
+                time: "6:30 PM",
+                network: "TNT/Max",
+                location: "Eugene, OR",
+                playoff: true
+            },
+            {
+                date: "2025-12-21",
+                dateDisplay: "Sunday, Dec 21",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2025-12-22",
+                dateDisplay: "Monday, Dec 22",
+                bowl: "Famous Idaho Potato Bowl",
+                team1: "Washington State",
+                team2: "Utah State",
+                rank1: null,
+                rank2: null,
+                time: "1:00 PM",
+                network: "ESPN",
+                location: "Boise, ID",
+                playoff: false
+            },
+            {
+                date: "2025-12-23",
+                dateDisplay: "Tuesday, Dec 23",
+                bowl: "Boca Raton Bowl",
+                team1: "Toledo",
+                team2: "Louisville",
+                rank1: null,
+                rank2: null,
+                time: "1:00 PM",
+                network: "ESPN",
+                location: "Boca Raton, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-23",
+                dateDisplay: "Tuesday, Dec 23",
+                bowl: "New Orleans Bowl",
+                team1: "Western Kentucky",
+                team2: "Southern Miss",
+                rank1: null,
+                rank2: null,
+                time: "4:30 PM",
+                network: "ESPN",
+                location: "New Orleans, LA",
+                playoff: false
+            },
+            {
+                date: "2025-12-23",
+                dateDisplay: "Tuesday, Dec 23",
+                bowl: "Frisco Bowl",
+                team1: "UNLV",
+                team2: "Ohio",
+                rank1: null,
+                rank2: null,
+                time: "8:00 PM",
+                network: "ESPN",
+                location: "Frisco, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-24",
+                dateDisplay: "Wednesday, Dec 24",
+                bowl: "Hawai'i Bowl",
+                team1: "Cal",
+                team2: "Hawai'i",
+                rank1: null,
+                rank2: null,
+                time: "7:00 PM",
+                network: "ESPN",
+                location: "Honolulu, HI",
+                playoff: false
+            },
+            {
+                date: "2025-12-25",
+                dateDisplay: "Thursday, Dec 25",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2025-12-26",
+                dateDisplay: "Friday, Dec 26",
+                bowl: "GameAbove Sports Bowl",
+                team1: "Central Michigan",
+                team2: "Northwestern",
+                rank1: null,
+                rank2: null,
+                time: "12:00 PM",
+                network: "ESPN",
+                location: "Detroit, MI",
+                playoff: false
+            },
+            {
+                date: "2025-12-26",
+                dateDisplay: "Friday, Dec 26",
+                bowl: "Rate Bowl",
+                team1: "New Mexico",
+                team2: "Minnesota",
+                rank1: null,
+                rank2: null,
+                time: "3:30 PM",
+                network: "ESPN",
+                location: "Phoenix, AZ",
+                playoff: false
+            },
+            {
+                date: "2025-12-26",
+                dateDisplay: "Friday, Dec 26",
+                bowl: "First Responder Bowl",
+                team1: "FIU",
+                team2: "UTSA",
+                rank1: null,
+                rank2: null,
+                time: "7:00 PM",
+                network: "ESPN",
+                location: "Dallas, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Military Bowl",
+                team1: "Pitt",
+                team2: "East Carolina",
+                rank1: null,
+                rank2: null,
+                time: "10:00 AM",
+                network: "ESPN",
+                location: "Annapolis, MD",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Pinstripe Bowl",
+                team1: "Penn State",
+                team2: "Clemson",
+                rank1: null,
+                rank2: null,
+                time: "11:00 AM",
+                network: "ABC",
+                location: "Bronx, NY",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Fenway Bowl",
+                team1: "UConn",
+                team2: "Army",
+                rank1: null,
+                rank2: null,
+                time: "1:15 PM",
+                network: "ESPN",
+                location: "Boston, MA",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Pop-Tarts Bowl",
+                team1: "Georgia Tech",
+                team2: "BYU",
+                rank1: 22,
+                rank2: 12,
+                time: "2:30 PM",
+                network: "ABC",
+                location: "Orlando, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Arizona Bowl",
+                team1: "Miami (OH)",
+                team2: "Fresno State",
+                rank1: null,
+                rank2: null,
+                time: "3:30 PM",
+                network: "CW",
+                location: "Tucson, AZ",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "New Mexico Bowl",
+                team1: "North Texas",
+                team2: "San Diego State",
+                rank1: 25,
+                rank2: null,
+                time: "4:45 PM",
+                network: "ESPN",
+                location: "Albuquerque, NM",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Gator Bowl",
+                team1: "Virginia",
+                team2: "Missouri",
+                rank1: 19,
+                rank2: null,
+                time: "6:30 PM",
+                network: "ABC",
+                location: "Jacksonville, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-27",
+                dateDisplay: "Saturday, Dec 27",
+                bowl: "Texas Bowl",
+                team1: "LSU",
+                team2: "Houston",
+                rank1: null,
+                rank2: 21,
+                time: "8:15 PM",
+                network: "ESPN",
+                location: "Houston, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-28",
+                dateDisplay: "Sunday, Dec 28",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2025-12-29",
+                dateDisplay: "Monday, Dec 29",
+                bowl: "Birmingham Bowl",
+                team1: "Georgia Southern",
+                team2: "App State",
+                rank1: null,
+                rank2: null,
+                time: "1:00 PM",
+                network: "ESPN",
+                location: "Birmingham, AL",
+                playoff: false
+            },
+            {
+                date: "2025-12-30",
+                dateDisplay: "Tuesday, Dec 30",
+                bowl: "Independence Bowl",
+                team1: "Coastal Carolina",
+                team2: "Louisiana Tech",
+                rank1: null,
+                rank2: null,
+                time: "1:00 PM",
+                network: "ESPN",
+                location: "Shreveport, LA",
+                playoff: false
+            },
+            {
+                date: "2025-12-30",
+                dateDisplay: "Tuesday, Dec 30",
+                bowl: "Music City Bowl",
+                team1: "Tennessee",
+                team2: "Illinois",
+                rank1: null,
+                rank2: null,
+                time: "4:30 PM",
+                network: "ESPN",
+                location: "Nashville, TN",
+                playoff: false
+            },
+            {
+                date: "2025-12-30",
+                dateDisplay: "Tuesday, Dec 30",
+                bowl: "Alamo Bowl",
+                team1: "USC",
+                team2: "TCU",
+                rank1: 16,
+                rank2: null,
+                time: "8:00 PM",
+                network: "ESPN",
+                location: "San Antonio, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-31",
+                dateDisplay: "Wednesday, Dec 31",
+                bowl: "ReliaQuest Bowl",
+                team1: "Iowa",
+                team2: "Vanderbilt",
+                rank1: 23,
+                rank2: 14,
+                time: "11:00 AM",
+                network: "ESPN",
+                location: "Tampa, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-31",
+                dateDisplay: "Wednesday, Dec 31",
+                bowl: "Sun Bowl",
+                team1: "Arizona State",
+                team2: "Duke",
+                rank1: null,
+                rank2: null,
+                time: "1:00 PM",
+                network: "CBS",
+                location: "El Paso, TX",
+                playoff: false
+            },
+            {
+                date: "2025-12-31",
+                dateDisplay: "Wednesday, Dec 31",
+                bowl: "Citrus Bowl",
+                team1: "Michigan",
+                team2: "Texas",
+                rank1: 18,
+                rank2: 13,
+                time: "2:00 PM",
+                network: "ABC",
+                location: "Orlando, FL",
+                playoff: false
+            },
+            {
+                date: "2025-12-31",
+                dateDisplay: "Wednesday, Dec 31",
+                bowl: "Las Vegas Bowl",
+                team1: "Nebraska",
+                team2: "Utah",
+                rank1: null,
+                rank2: 15,
+                time: "2:30 PM",
+                network: "ESPN",
+                location: "Las Vegas, NV",
+                playoff: false
+            },
+            {
+                date: "2025-12-31",
+                dateDisplay: "Wednesday, Dec 31",
+                bowl: "CFP Quarterfinal - Cotton Bowl",
+                team1: "Ohio State",
+                team2: "TBD",
+                rank1: 2,
+                rank2: null,
+                time: "6:30 PM",
+                network: "ESPN",
+                location: "Arlington, TX",
+                playoff: true
+            },
+            {
+                date: "2026-01-01",
+                dateDisplay: "Thursday, Jan 1",
+                bowl: "CFP Quarterfinal - Orange Bowl",
+                team1: "Texas Tech",
+                team2: "TBD",
+                rank1: 4,
+                rank2: null,
+                time: "11:00 AM",
+                network: "ESPN",
+                location: "Miami Gardens, FL",
+                playoff: true
+            },
+            {
+                date: "2026-01-01",
+                dateDisplay: "Thursday, Jan 1",
+                bowl: "CFP Quarterfinal - Rose Bowl",
+                team1: "Indiana",
+                team2: "TBD",
+                rank1: 1,
+                rank2: null,
+                time: "3:00 PM",
+                network: "ESPN",
+                location: "Pasadena, CA",
+                playoff: true
+            },
+            {
+                date: "2026-01-01",
+                dateDisplay: "Thursday, Jan 1",
+                bowl: "CFP Quarterfinal - Sugar Bowl",
+                team1: "Georgia",
+                team2: "TBD",
+                rank1: 3,
+                rank2: null,
+                time: "7:00 PM",
+                network: "ESPN",
+                location: "New Orleans, LA",
+                playoff: true
+            },
+            {
+                date: "2026-01-02",
+                dateDisplay: "Friday, Jan 2",
+                bowl: "Armed Forces Bowl",
+                team1: "Rice",
+                team2: "Texas State",
+                rank1: null,
+                rank2: null,
+                time: "12:00 PM",
+                network: "ESPN",
+                location: "Fort Worth, TX",
+                playoff: false
+            },
+            {
+                date: "2026-01-02",
+                dateDisplay: "Friday, Jan 2",
+                bowl: "Liberty Bowl",
+                team1: "Navy",
+                team2: "Cincinnati",
+                rank1: null,
+                rank2: null,
+                time: "3:30 PM",
+                network: "ESPN",
+                location: "Memphis, TN",
+                playoff: false
+            },
+            {
+                date: "2026-01-02",
+                dateDisplay: "Friday, Jan 2",
+                bowl: "Duke's Mayo Bowl",
+                team1: "Wake Forest",
+                team2: "Mississippi State",
+                rank1: null,
+                rank2: null,
+                time: "7:00 PM",
+                network: "ESPN",
+                location: "Charlotte, NC",
+                playoff: false
+            },
+            {
+                date: "2026-01-02",
+                dateDisplay: "Friday, Jan 2",
+                bowl: "Holiday Bowl",
+                team1: "Arizona",
+                team2: "SMU",
+                rank1: 17,
+                rank2: null,
+                time: "7:00 PM",
+                network: "FOX",
+                location: "San Diego, CA",
+                playoff: false
+            },
+            {
+                date: "2026-01-03",
+                dateDisplay: "Saturday, Jan 3",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-04",
+                dateDisplay: "Sunday, Jan 4",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-05",
+                dateDisplay: "Monday, Jan 5",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-06",
+                dateDisplay: "Tuesday, Jan 6",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-07",
+                dateDisplay: "Wednesday, Jan 7",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-08",
+                dateDisplay: "Thursday, Jan 8",
+                bowl: "CFP Semifinal - Fiesta Bowl",
+                team1: "TBD",
+                team2: "TBD",
+                rank1: null,
+                rank2: null,
+                time: "6:30 PM",
+                network: "ESPN",
+                location: "Glendale, AZ",
+                playoff: true
+            },
+            {
+                date: "2026-01-09",
+                dateDisplay: "Friday, Jan 9",
+                bowl: "CFP Semifinal - Peach Bowl",
+                team1: "TBD",
+                team2: "TBD",
+                rank1: null,
+                rank2: null,
+                time: "6:30 PM",
+                network: "ESPN",
+                location: "Atlanta, GA",
+                playoff: true
+            },
+            {
+                date: "2026-01-10",
+                dateDisplay: "Saturday, Jan 10",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-11",
+                dateDisplay: "Sunday, Jan 11",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-12",
+                dateDisplay: "Monday, Jan 12",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-13",
+                dateDisplay: "Tuesday, Jan 13",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-14",
+                dateDisplay: "Wednesday, Jan 14",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-15",
+                dateDisplay: "Thursday, Jan 15",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-16",
+                dateDisplay: "Friday, Jan 16",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-17",
+                dateDisplay: "Saturday, Jan 17",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-18",
+                dateDisplay: "Sunday, Jan 18",
+                bowl: "No Games",
+                playoff: false
+            },
+            {
+                date: "2026-01-19",
+                dateDisplay: "Monday, Jan 19",
+                bowl: "CFP National Championship",
+                team1: "TBD",
+                team2: "TBD",
+                rank1: null,
+                rank2: null,
+                time: "6:30 PM",
+                network: "ESPN",
+                location: "Miami, FL",
+                playoff: true
+            }
+        ];
+
+        function getTodayDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function formatTeamName(team, rank) {
+            if (!team || team === 'TBD') {
+                return '<span class="team">TBD</span>';
+            }
+            if (rank) {
+                return `<span class="ranking">#${rank}</span><span class="team">${team}</span>`;
+            }
+            return `<span class="team">${team}</span>`;
+        }
+
+        function getBowlEmoji(bowlName) {
+            const emojiMap = {
+                "Salute to Veterans Bowl": "🎖️",
+                "Cure Bowl": "🏥",
+                "68 Ventures Bowl": "🏈",
+                "Xbox Bowl": "🎮",
+                "Myrtle Beach Bowl": "🏖️",
+                "Gasparilla Bowl": "🏴‍☠️",
+                "CFP First Round": "🏆",
+                "Famous Idaho Potato Bowl": "🥔",
+                "Boca Raton Bowl": "🌴",
+                "New Orleans Bowl": "🎺",
+                "Frisco Bowl": "⭐",
+                "Hawai'i Bowl": "🌺",
+                "GameAbove Sports Bowl": "🎮",
+                "Rate Bowl": "💰",
+                "First Responder Bowl": "🚒",
+                "Military Bowl": "⚔️",
+                "Pinstripe Bowl": "🗽",
+                "Fenway Bowl": "⚾",
+                "Pop-Tarts Bowl": "🧇",
+                "Arizona Bowl": "🌵",
+                "New Mexico Bowl": "🌶️",
+                "Gator Bowl": "🐊",
+                "Texas Bowl": "🤠",
+                "Birmingham Bowl": "🏈",
+                "Independence Bowl": "🎆",
+                "Music City Bowl": "🎸",
+                "Alamo Bowl": "🔔",
+                "ReliaQuest Bowl": "🏈",
+                "Sun Bowl": "☀️",
+                "Citrus Bowl": "🍊",
+                "Las Vegas Bowl": "🎰",
+                "CFP Quarterfinal - Cotton Bowl": "🏆",
+                "CFP Quarterfinal - Orange Bowl": "🏆",
+                "CFP Quarterfinal - Rose Bowl": "🏆",
+                "CFP Quarterfinal - Sugar Bowl": "🏆",
+                "Armed Forces Bowl": "🪖",
+                "Liberty Bowl": "🗽",
+                "Duke's Mayo Bowl": "🥪",
+                "Holiday Bowl": "🎄",
+                "CFP Semifinal - Fiesta Bowl": "🏆",
+                "CFP Semifinal - Peach Bowl": "🏆",
+                "CFP National Championship": "🏆"
+            };
+            
+            return emojiMap[bowlName] || "🏈";
+        }
+
+        function createGameCard(game) {
+            if (game.bowl === "No Games") {
+                return `
+                    <div class="no-games">No games scheduled</div>
+                `;
+            }
+
+            const playoffClass = game.playoff ? 'playoff' : '';
+            const emoji = getBowlEmoji(game.bowl);
+            const bowlName = `${emoji} ${game.bowl}`;
+            
+            return `
+                <div class="game-card ${playoffClass}" data-searchable="${game.bowl.toLowerCase()} ${game.team1?.toLowerCase() || ''} ${game.team2?.toLowerCase() || ''}">
+                    <div class="bowl-name">${bowlName}</div>
+                    <div class="matchup">
+                        ${formatTeamName(game.team1, game.rank1)}
+                        <span class="vs">vs</span>
+                        ${formatTeamName(game.team2, game.rank2)}
+                    </div>
+                    <div class="game-info">
+                        <div class="info-item">
+                            <span class="info-icon">🕐</span>
+                            <span>${game.time} CT</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="network">${game.network}</span>
+                        </div>
+                    </div>
+                    <div class="location">📍 ${game.location}</div>
+                </div>
+            `;
+        }
+
+        function renderGames(searchTerm = '') {
+            const container = document.getElementById('gamesContainer');
+            const noResults = document.getElementById('noResults');
+            const today = getTodayDate();
+            
+            let html = '';
+            let currentDate = '';
+            let hasResults = false;
+
+            const filteredGames = bowlGames.filter(game => {
+                // Only show games from today forward
+                if (game.date < today) return false;
+                
+                // Apply search filter
+                if (searchTerm) {
+                    const searchLower = searchTerm.toLowerCase();
+                    const matchesBowl = game.bowl.toLowerCase().includes(searchLower);
+                    const matchesTeam1 = game.team1?.toLowerCase().includes(searchLower) || false;
+                    const matchesTeam2 = game.team2?.toLowerCase().includes(searchLower) || false;
+                    return matchesBowl || matchesTeam1 || matchesTeam2;
+                }
+                
+                return true;
+            });
+
+            filteredGames.forEach(game => {
+                if (game.dateDisplay !== currentDate) {
+                    html += `<div class="date-header">${game.dateDisplay}</div>`;
+                    currentDate = game.dateDisplay;
+                }
+                html += createGameCard(game);
+                if (game.bowl !== "No Games") {
+                    hasResults = true;
+                }
+            });
+
+            container.innerHTML = html;
+            
+            if (!hasResults && searchTerm) {
+                noResults.style.display = 'block';
+                container.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                container.style.display = 'block';
+            }
+        }
+
+        // Search functionality
+        const searchBox = document.getElementById('searchBox');
+        searchBox.addEventListener('input', (e) => {
+            renderGames(e.target.value);
+        });
+
+        // Initial render
+        renderGames();
+    </script>
+</body>
+</html>
